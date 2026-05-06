@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Population Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Inter,sans-serif;
+    background:#f8fafc;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.controls{
+    margin-bottom:20px;
+}
+
+select{
+    padding:8px;
+    border-radius:6px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Population Census Dashboard</h1>
+
+    <div class="controls">
+        Year:
+        <select id="yearSelect" onchange="updateData()">
+            <option value="2010">2010</option>
+            <option value="2015">2015</option>
+            <option value="2020" selected>2020</option>
+        </select>
+    </div>
+
+    <div class="grid">
+
+        <!-- LINE -->
+        <div class="card">
+            <h3>Population Growth</h3>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+        <!-- BAR -->
+        <div class="card">
+            <h3>State Population</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* DATA */
+const populationTrend = [900,1100,1300,1500,1700,1900];
+const years = ['2000','2005','2010','2015','2020','2025'];
+
+const stateData = {
+    2010:[200,300,150,400,250],
+    2015:[250,350,200,450,300],
+    2020:[300,400,250,500,350]
+};
+
+const states = ['State A','State B','State C','State D','State E'];
+
+/* LINE CHART */
+const lineChart = new Chart(document.getElementById("lineChart"),{
+    type:'line',
+    data:{
+        labels:years,
+        datasets:[{
+            label:'Population (millions)',
+            data:populationTrend,
+            borderColor:'#2563eb',
+            fill:false
+        }]
+    }
+});
+
+/* BAR CHART */
+let barChart = new Chart(document.getElementById("barChart"),{
+    type:'bar',
+    data:{
+        labels:states,
+        datasets:[{
+            label:'Population',
+            data:stateData[2020],
+            backgroundColor:'#2563eb'
+        }]
+    }
+});
+
+/* UPDATE */
+function updateData(){
+    let year=document.getElementById("yearSelect").value;
+    barChart.data.datasets[0].data = stateData[year];
+    barChart.update();
+}
+</script>
+
+</body>
+</html>

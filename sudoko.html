@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Sudoku Generator</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#eef2f7,#dbeafe);
+    height:100vh;
+    overflow:hidden;
+}
+
+/* ===== LAYOUT ===== */
+.wrapper{
+    display:flex;
+    height:100vh;
+    padding:40px;
+}
+
+/* LEFT SIDE */
+.left{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left h1{
+    font-size:60px;
+    font-weight:800;
+}
+
+.left p{
+    margin-top:10px;
+    color:#555;
+}
+
+/* RIGHT SIDE */
+.right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ===== CONTROL PANEL ===== */
+.controls{
+    position:absolute;
+    top:30px;
+    right:40px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.controls button{
+    padding:10px 16px;
+    border:none;
+    border-radius:10px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.controls button:hover{
+    transform:translateY(-2px);
+    background:#6366f1;
+    color:white;
+}
+
+/* ===== 3D BOARD ===== */
+.board-wrapper{
+    perspective:1200px;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(9,50px);
+    gap:4px;
+    transform: rotateX(60deg) rotateZ(45deg);
+    transition:0.5s;
+}
+
+.board:hover{
+    transform: rotateX(50deg) rotateZ(45deg) scale(1.05);
+}
+
+.cell{
+    width:50px;
+    height:50px;
+    text-align:center;
+    font-size:18px;
+    border:none;
+    border-radius:6px;
+    background:white;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    transition:0.2s;
+}
+
+.cell:focus{
+    background:#c7d2fe;
+    transform:scale(1.2);
+}
+
+/* thick borders */
+.cell:nth-child(3n){
+    margin-right:6px;
+}
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54){
+    margin-bottom:6px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .wrapper{
+        flex-direction:column;
+    }
+    .left h1{
+        font-size:40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="controls">
+    <button onclick="generate('easy')">Basic</button>
+    <button onclick="generate('medium')">Intermediate</button>
+    <button onclick="generate('hard')">Advanced</button>
+    <button onclick="generate()">Generate</button>
+    <button onclick="hint()">Hint</button>
+    <button onclick="check()">Check</button>
+    <button onclick="solve()">Solve</button>
+    <button onclick="resetBoard()">Reset</button>
+</div>
+
+<div class="wrapper">
+
+    <div class="left">
+        <h1>Puzzle<br>Generator</h1>
+        <p>Modern 3D Sudoku Experience</p>
+    </div>
+
+    <div class="right">
+        <div class="board-wrapper">
+            <div class="board" id="board"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const board = document.getElementById("board");
+
+/* ===== CREATE GRID ===== */
+function createGrid(){
+    board.innerHTML="";
+    for(let i=0;i<81;i++){
+        let input=document.createElement("input");
+        input.classList.add("cell");
+        input.maxLength=1;
+        input.oninput=()=>{
+            input.value=input.value.replace(/[^1-9]/g,'');
+        };
+        board.appendChild(input);
+    }
+}
+
+/* ===== GENERATE ===== */
+function generate(level="easy"){
+    createGrid();
+
+    let difficulty={
+        easy:40,
+        medium:30,
+        hard:20
+    };
+
+    let base=[
+        [1,2,3,4,5,6,7,8,9],
+        [4,5,6,7,8,9,1,2,3],
+        [7,8,9,1,2,3,4,5,6],
+        [2,3,4,5,6,7,8,9,1],
+        [5,6,7,8,9,1,2,3,4],
+        [8,9,1,2,3,4,5,6,7],
+        [3,4,5,6,7,8,9,1,2],
+        [6,7,8,9,1,2,3,4,5],
+        [9,1,2,3,4,5,6,7,8]
+    ];
+
+    let flat=base.flat();
+
+    let remove=81-(difficulty[level]||30);
+
+    for(let i=0;i<remove;i++){
+        let idx=Math.floor(Math.random()*81);
+        flat[idx]="";
+    }
+
+    let cells=document.querySelectorAll(".cell");
+
+    cells.forEach((c,i)=>{
+        c.value=flat[i];
+        if(c.value!=="") c.disabled=true;
+    });
+}
+
+/* ===== SIMPLE FEATURES ===== */
+function hint(){
+    alert("Hint logic can be improved (future upgrade)");
+}
+
+function check(){
+    alert("Checking... (basic version)");
+}
+
+function solve(){
+    alert("Auto-solver coming next upgrade 😎");
+}
+
+function resetBoard(){
+    createGrid();
+}
+
+/* INIT */
+createGrid();
+</script>
+
+</body>
+</html>
