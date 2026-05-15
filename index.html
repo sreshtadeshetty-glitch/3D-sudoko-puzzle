@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Hub</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+      color:white;
+    }
+
+    .container{
+      text-align:center;
+    }
+
+    h1{
+      font-size:3rem;
+      margin-bottom:40px;
+    }
+
+    .games{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .card{
+      width:220px;
+      padding:30px;
+      border-radius:20px;
+      background:#1e293b;
+      transition:0.3s;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.05);
+      background:#334155;
+    }
+
+    .card h2{
+      margin-bottom:10px;
+      color:#38bdf8;
+    }
+
+    .card p{
+      color:#cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎮 Game Hub</h1>
+
+    <div class="games">
+
+      <a href="snake.html">
+        <div class="card">
+          <h2>🐍 Snake Game</h2>
+          <p>Classic snake arcade game.</p>
+        </div>
+      </a>
+
+      <a href="sudoko.html">
+        <div class="card">
+          <h2>🧩 Sudoku</h2>
+          <p>Solve challenging puzzles.</p>
+        </div>
+      </a>
+
+      <a href="tic-tac-toe.html">
+        <div class="card">
+          <h2>❌⭕ Tic Tac Toe</h2>
+          <p>Play against your friend.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>
